@@ -30,7 +30,10 @@ public static class Geschenkpapier
     // TODO: Fläche in cm² berechnen (Vorder- und Rückseite),
     //       mit SurchargeFactor multiplizieren
     //       und durch SquareCentimetersPerSquareMeter teilen.
-    throw new NotImplementedException("TODO: CalculatePaperArea implementieren");
+    decimal flaeche = 2 * widthCm * heightCm;
+    decimal areaSquareMeters = (flaeche * SurchargeFactor) / SquareCentimetersPerSquareMeter;
+
+    return areaSquareMeters;
   }
 
   /// <summary>
@@ -41,7 +44,8 @@ public static class Geschenkpapier
   public static decimal CalculatePrice(decimal areaSquareMeters)
   {
     // TODO: Fläche × PricePerSquareMeter
-    throw new NotImplementedException("TODO: CalculatePrice implementieren");
+    decimal pricePerSquareMeter = areaSquareMeters * PricePerSquareMeter;
+    return pricePerSquareMeter;
   }
 
   /// <summary>
@@ -52,13 +56,19 @@ public static class Geschenkpapier
     // TODO 1: Breite einlesen
     //         Console.Write("Breite in cm: ");
     //         if (!decimal.TryParse(Console.ReadLine(), out decimal widthCm)) { ... return; }
+    Console.Write("Breite in cm: ");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal widthCm)) { return; }
 
     // TODO 2: Höhe einlesen (gleiche Technik wie TODO 1)
 
+    Console.Write("Höhe in cm: ");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal heightCm)) { return; }
+
     // TODO 3: CalculatePaperArea und CalculatePrice aufrufen
+    decimal areaSquareMeters = CalculatePaperArea(widthCm, heightCm);
+    decimal pricePerSquareMeter = CalculatePrice(areaSquareMeters);
 
     // TODO 4: Ergebnis ausgeben: $"Papier: {area:F2} m², Preis: {price:F2} CHF"
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"Papier: {areaSquareMeters:F2} m², Preis: {pricePerSquareMeter:F2} CHF");
   }
 }
