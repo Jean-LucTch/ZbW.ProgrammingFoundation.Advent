@@ -26,15 +26,47 @@ public static class WichtelGeschenk
   /// <returns>"Ungültig", "OK" oder "Zu teuer".</returns>
   public static string CheckGift(int age, decimal price)
   {
+    bool childLimit = false;
     // TODO 1: Guard Clause – ungültiges Alter (unter 0 oder über 120) → "Ungültig"
-
+    if (age < 0 || age > 120)
+    {
+      return "Ungültig";
+    }
     // TODO 2: Guard Clause – negativer Preis → "Ungültig"
+    if (price < 0)
+    {
+      return "Ungültig";
+    }
 
     // TODO 3: Limite bestimmen: unter ChildAgeLimit → MaxPriceChild, sonst MaxPriceOthers
+    if (age <= ChildAgeLimit)
+    {
+      childLimit = true;
+    }
 
     // TODO 4: price <= Limite → "OK", sonst "Zu teuer"
-
-    throw new NotImplementedException("TODO: CheckGift implementieren");
+    if (childLimit)
+    {
+      if (price <= MaxPriceChild)
+      {
+        return "OK";
+      }
+      else
+      {
+        return "Zu teuer";
+      }
+    }
+    else
+    {
+      if (price <= MaxPriceOthers)
+      {
+        return "OK";
+      }
+      else
+      {
+        return "Zu teuer";
+      }
+    }
   }
 
   /// <summary>
