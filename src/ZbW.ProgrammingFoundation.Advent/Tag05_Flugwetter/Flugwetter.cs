@@ -1,3 +1,5 @@
+using System.Linq.Expressions;
+
 namespace ZbW.ProgrammingFoundation.Advent.Tag05_Flugwetter;
 
 // ============================================================
@@ -39,7 +41,17 @@ public static class Flugwetter
     //           ...
     //           _ => "Unbekannt"
     //         };
-    throw new NotImplementedException("TODO: GetClearance implementieren");
+
+    string text = weather switch
+    {
+      Weather.Clear => "Start frei",
+      Weather.Snow => "Start frei, langsam fliegen",
+      Weather.Fog => "Start frei",
+      Weather.Storm => "Kein Start",
+      _ => "Unbekannt"
+    };
+
+    return text;
   }
 
   /// <summary>
@@ -50,7 +62,8 @@ public static class Flugwetter
   public static string GetFlightInfo(Weather weather)
   {
     // TODO 2: GetClearance aufrufen und mit ?: bei Weather.Fog den Zusatz anhängen
-    throw new NotImplementedException("TODO: GetFlightInfo implementieren");
+    string extra = weather == Weather.Fog ? " – Rudolph vorne!" : "";
+    return GetClearance(weather) + extra;
   }
 
   /// <summary>
@@ -58,9 +71,9 @@ public static class Flugwetter
   /// </summary>
   public static void Start()
   {
-    // TODO 3: Für jede Wetterlage eine Zeile ausgeben, z. B.
-    //         Console.WriteLine($"{Weather.Clear}: {GetFlightInfo(Weather.Clear)}");
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"{Weather.Clear}: {GetFlightInfo(Weather.Clear)}");
+    Console.WriteLine($"{Weather.Snow}: {GetFlightInfo(Weather.Snow)}");
+    Console.WriteLine($"{Weather.Storm}: {GetFlightInfo(Weather.Storm)}");
+    Console.WriteLine($"{Weather.Fog}: {GetFlightInfo(Weather.Fog)}");
   }
 }
