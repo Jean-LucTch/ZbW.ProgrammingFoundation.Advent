@@ -20,19 +20,27 @@ public static class Tannenbaum
   /// <param name="height">Anzahl Zeilen der Krone.</param>
   public static void DrawTree(int height)
   {
-    // TODO 2: Äussere Schleife über die Zeilen: for (int row = 0; row < height; row++)
+    for (int row = 0; row < height; row++)
+    {
+      for (int space = 0; space < height - row - 1; space++)
+      {
+        Console.Write(" ");
+      }
 
-    // TODO 3: Innere Schleife 1: height - row - 1 Leerzeichen mit Console.Write(" ")
+      for (int star = 0; star < 2 * row + 1; star++)
+      {
+        Console.Write("*");
+      }
 
-    // TODO 4: Innere Schleife 2: 2 * row + 1 Sterne mit Console.Write("*")
-    //         Danach Console.WriteLine() für die nächste Zeile.
+      Console.WriteLine();
+    }
 
-    // TODO 5: Stamm: height - 1 Leerzeichen, dann "|"
+    for (int space = 0; space < height - 1; space++)
+    {
+      Console.Write(" ");
+    }
 
-    // BONUS: Ein Random-Objekt VOR den Schleifen erzeugen,
-    //        in der Sternschleife mit random.Next(5) == 0 ein "o" statt "*" ausgeben.
-
-    throw new NotImplementedException("TODO: DrawTree implementieren");
+    Console.WriteLine("|");
   }
 
   /// <summary>
@@ -40,10 +48,8 @@ public static class Tannenbaum
   /// </summary>
   public static void Start()
   {
-    // TODO 1: Höhe einlesen (int.TryParse, Bereich 3–15)
-    //         Bei Fehler: Meldung und return.
-    //         Danach DrawTree(height) aufrufen.
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.Write("Gebe eine Zahl zwischen 3-15 ein: ");
+     if (!int.TryParse(Console.ReadLine(), out int number) || number < 3 || number > 15) { Console.WriteLine("Eingabe ist ungültig"); return; }
+     DrawTree(number);
   }
 }
