@@ -19,13 +19,16 @@ public static class Countdown
   public static void Start()
   {
     // TODO 1: for-Schleife von 1 bis 24 (inklusive!)
-
-    // TODO 2: Tag 24 → $"Tag {day} 🎄"
-
-    // TODO 3: Sonntag erkennen: day % 7 == ...  → $"Tag {day} 🕯️"
-
-    // TODO 4: sonst → $"Tag {day}"
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    for (int day = 1; day <= 24; day++)
+    {
+      if(day == 24){ Console.WriteLine($"Tag {day} 🎄"); }
+      else if (day % 7 == 6)
+      {
+        Console.WriteLine($"Tag {day} 🕯️");
+      }
+      else
+      {
+        Console.WriteLine($"Tag {day}"); }
+    }
   }
 }
