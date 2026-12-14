@@ -37,16 +37,19 @@ public static class WunschzettelIndex
   {
     string[] wishes = { "Velo", "Buch", "Lego", "Pulli" };
 
-    Console.WriteLine($"A: {wishes[wishes.Length - 1]}");   // Vermutung: ___
-    Console.WriteLine($"B: {wishes[1]}");                   // Vermutung: ___
+    Console.WriteLine($"A: {wishes[wishes.Length - 1]}");   // Vermutung: Pulli
+    Console.WriteLine($"B: {wishes[1]}");                   // Vermutung: Buch
 
     int gifts = 5;
     DoubleValue(gifts);
-    Console.WriteLine($"C: {gifts}");                       // Vermutung: ___
+    Console.WriteLine($"C: {gifts}");                       // Vermutung: 5
 
     List<string> wishList = new List<string> { "Velo" };
     AddWish(wishList);
-    Console.WriteLine($"D: {wishList.Count}");              // Vermutung: ___
-    Console.WriteLine($"E: {wishList[wishList.Count - 1]}"); // Vermutung: ___
+    Console.WriteLine($"D: {wishList.Count}");              // Vermutung: 2
+    Console.WriteLine($"E: {wishList[wishList.Count - 1]}"); // Vermutung: Schlitten
+
+    // gift wird nicht verdoppelt, weil nur in der Methode der Wert ausgewertet wird, aber die Methode keinen rückwert übermittelt zu gifts man Müsste gifts = DoubleValue(gifts); schreiben und einen int & int als methode ausgabe angeben.
+    // AddWish funktioniert, da die liste weitergegeben wird und in der methode mit add ein Listen element hinzugefügt wird, das funktioniert
   }
 }
