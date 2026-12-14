@@ -22,11 +22,12 @@ public static class EndlosWerkbank
   public static void Start()
   {
     string[] toyNames = { "Teddy", "Holzauto", "Kreisel", "Puppe" };
+    Random random = new Random();
 
     int built = 0;
-    while (built != 10)
+    while (built <= 10)
     {
-      Random random = new Random();
+
       string toy = toyNames[random.Next(toyNames.Length)];
 
       built += 3;
@@ -39,8 +40,13 @@ public static class EndlosWerkbank
       int toPack = int.Parse(Console.ReadLine());
       Console.WriteLine($"{toPack} Spielzeuge eingepackt.");
     }
-    catch
+    catch (FormatException)
     {
+      Console.WriteLine("Keine gültige eingabe!");
+    }
+    catch (OverflowException)
+    {
+      Console.WriteLine("So viele Spielzeuge gibt es nicht. Es wurde nichts eingepackt.");
     }
   }
 }
