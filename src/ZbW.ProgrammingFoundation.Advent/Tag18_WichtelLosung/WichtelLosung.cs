@@ -12,17 +12,63 @@ namespace ZbW.ProgrammingFoundation.Advent.Tag18_WichtelLosung;
 //   - Ergebnis in Dictionary<string, string> (Schenker → Beschenkter)
 // ============================================================
 
+
 public static class WichtelLosung
 {
+
   /// <summary>
   ///   Lost aus, wer wen beschenkt.
   /// </summary>
   /// <param name="names">Alle Teilnehmenden.</param>
   /// <param name="random">Zufallsgenerator.</param>
   /// <returns>Zuteilung Schenker → Beschenkter.</returns>
+
   public static Dictionary<string, string> Draw(List<string> names, Random random)
   {
-    throw new NotImplementedException("TODO: Draw implementieren");
+    List<string> receivers = new List<string>(names);
+
+    do
+    {
+      Shuffle(receivers, random);
+    } while (HasSelfAssignment(names, receivers));
+
+    Dictionary<string, string> pairs = new Dictionary<string, string>();
+    for (int i = 0; i < names.Count; i++)
+    {
+      pairs[names[i]] = receivers[i];
+    }
+
+    return pairs;
+  }
+
+  /// <summary>
+  ///   Mischt eine Liste mit dem Tausch-Verfahren (Fisher-Yates).
+  /// </summary>
+  private static void Shuffle(List<string> list, Random random)
+  {
+    for (int i = list.Count - 1; i > 0; i--)
+    {
+      int j = random.Next(i + 1);
+      string temp = list[i];
+      list[i] = list[j];
+      list[j] = temp;
+    }
+  }
+
+  /// <summary>
+  ///   Prüft, ob jemand sich selbst gezogen hat.
+  /// </summary>
+  private static bool HasSelfAssignment(List<string> givers, List<string> receivers)
+  {
+    for (int i = 0; i < givers.Count; i++)
+    {
+      if (givers[i] == receivers[i])
+      {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   /// <summary>
@@ -31,8 +77,11 @@ public static class WichtelLosung
   public static void Start()
   {
     List<string> names = new List<string> { "Anna", "Fritz", "Lumi", "Pips", "Tinka", "Bo" };
+    Dictionary<string, string> pairs = Draw(names, new Random());
 
-    // Hinweis: Draw aufrufen und jedes Paar mit foreach ausgeben.
-    throw new NotImplementedException("TODO: Start implementieren");
+    foreach (KeyValuePair<string, string> pair in pairs)
+    {
+      Console.WriteLine($"{pair.Key,-6} → {pair.Value}");
+    }
   }
 }
