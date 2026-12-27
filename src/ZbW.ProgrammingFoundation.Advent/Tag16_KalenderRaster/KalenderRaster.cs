@@ -23,7 +23,19 @@ public static class KalenderRaster
   /// </summary>
   public static int[,] CreateGrid()
   {
-    throw new NotImplementedException("TODO: CreateGrid implementieren");
+    int[,] grid = new int[Rows, Columns];
+    int number = 1;
+
+    for (int row = 0; row < Rows; row++)
+    {
+      for (int col = 0; col < Columns; col++)
+      {
+        grid[row, col] = number;
+        number++;
+      }
+    }
+
+    return grid;
   }
 
   /// <summary>
@@ -31,7 +43,20 @@ public static class KalenderRaster
   /// </summary>
   public static void Shuffle(int[,] grid, Random random)
   {
-    throw new NotImplementedException("TODO: Shuffle implementieren");
+    int rows = grid.GetLength(0);
+    int columns = grid.GetLength(1);
+
+    for (int i = 0; i < SwapCount; i++)
+    {
+      int row1 = random.Next(rows);
+      int col1 = random.Next(columns);
+      int row2 = random.Next(rows);
+      int col2 = random.Next(columns);
+
+      int temp = grid[row1, col1];
+      grid[row1, col1] = grid[row2, col2];
+      grid[row2, col2] = temp;
+    }
   }
 
   /// <summary>
@@ -39,7 +64,15 @@ public static class KalenderRaster
   /// </summary>
   public static void PrintGrid(int[,] grid)
   {
-    throw new NotImplementedException("TODO: PrintGrid implementieren");
+    for (int row = 0; row < grid.GetLength(0); row++)
+    {
+      for (int col = 0; col < grid.GetLength(1); col++)
+      {
+        Console.Write($"[{grid[row, col],2}] ");
+      }
+
+      Console.WriteLine();
+    }
   }
 
   /// <summary>
@@ -47,7 +80,19 @@ public static class KalenderRaster
   /// </summary>
   public static bool IsValid(int[,] grid)
   {
-    throw new NotImplementedException("TODO (Bonus): IsValid implementieren");
+    int max = grid.GetLength(0) * grid.GetLength(1);
+    bool[] seen = new bool[max + 1];
+
+    foreach (int value in grid)
+    {
+      if (value < 1 || value > max || seen[value])
+      {
+        return false;
+      }
+
+      seen[value] = true;
+    }
+    return true;
   }
 
   /// <summary>
@@ -55,7 +100,19 @@ public static class KalenderRaster
   /// </summary>
   public static void Start()
   {
-    // Hinweis: CreateGrid, Shuffle, PrintGrid und (Bonus) IsValid nacheinander aufrufen.
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine("=== Das Kalender-Raster – Lösung ===\n");
+
+    int[,] grid = CreateGrid();
+    Console.WriteLine("Vorher:");
+    PrintGrid(grid);
+
+    Shuffle(grid, new Random());
+    Console.WriteLine("\nGemischt:");
+    PrintGrid(grid);
+
+    Console.WriteLine($"\nGültig: {IsValid(grid)}");
+
+    grid[0, 0] = grid[0, 1];
+    Console.WriteLine($"Nach absichtlichem Fehler (Doppel): {IsValid(grid)}");
   }
 }

@@ -21,7 +21,7 @@ public static class ChaosImLager
     // Schritt 1: Regal durchzählen
     int[] shelf = { 4, 7, 2, 9 };
     int totalOnShelf = 0;
-    for (int i = 0; i <= shelf.Length; i++)
+    for (int i = 0; i < shelf.Length; i++)
     {
       totalOnShelf += shelf[i];
     }
@@ -35,7 +35,7 @@ public static class ChaosImLager
     // Der Elf wollte hier delivery.Length schreiben, aber das hat nicht kompiliert.
     // Er hat deshalb die Zahl von Hand eingetragen.
     // int deliveryCount = delivery.Length;
-    int deliveryCount = 3;
+    int deliveryCount = delivery.Count;
     Console.WriteLine($"Lieferung: {deliveryCount} Teile");
 
     // Schritt 3: Bestand abfragen
@@ -43,21 +43,23 @@ public static class ChaosImLager
     {
       { "Teddy", 12 },
       { "Kreisel", 5 },
-      { "Puppe", 8 }
+      { "Puppe", 8 },
+      { "Schlitten", 2 }
     };
     Console.WriteLine($"Teddys: {stock["Teddy"]}");
     Console.WriteLine($"Schlitten: {stock["Schlitten"]}");
 
     // Schritt 4: Kaputtes Spielzeug aussortieren
     List<string> toys = new List<string> { "Teddy", "kaputt", "Kreisel", "kaputt", "Puppe" };
+    List<string> newToys = new List<string>();
     foreach (string toy in toys)
     {
-      if (toy == "kaputt")
+      if (toy != "kaputt")
       {
-        toys.Remove(toy);
+        newToys.Add(toy);
       }
     }
 
-    Console.WriteLine($"Nach dem Aussortieren: {string.Join(", ", toys)}");
+    Console.WriteLine($"Nach dem Aussortieren: {string.Join(", ", newToys)}");
   }
 }
