@@ -21,17 +21,17 @@ public static class ZweiElfen
     Gift b = a;
     b.Name = "Ski";
 
-    Console.WriteLine($"A: {a.Name}");   // Vermutung: ___
-    Console.WriteLine($"B: {b.Name}");   // Vermutung: ___
+    Console.WriteLine($"A: {a.Name}");   // Vermutung: Ski
+    Console.WriteLine($"B: {b.Name}");   // Vermutung: Ski
 
     Gift c = new Gift("Velo", "Lena");
     c.Name = "Schlitten";
-    Console.WriteLine($"C: {a.Name}");   // Vermutung: ___
+    Console.WriteLine($"C: {a.Name}");   // Vermutung: C: Ski
 
     Gift d = new Gift { Name = "Puppe", Weight = 0.8 };
-    Console.WriteLine($"D: {d}");        // Vermutung: ___
+    Console.WriteLine($"D: {d}");        // Vermutung: Puppe für Niemand (0.8kg)
 
     Gift e = new Gift("Buch", "Noah") { Recipient = "Mia" };
-    Console.WriteLine($"E: {e}");        // Vermutung: ___
+    Console.WriteLine($"E: {e}");        // Vermutung: Buch für Mia (1kg)
   }
 }
